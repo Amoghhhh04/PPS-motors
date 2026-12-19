@@ -287,7 +287,13 @@
 
         <div class="mb-8 pb-3.5 border-b border-white/10 flex items-center justify-between gap-4">
           <div id="brand-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar snap-x"></div>
-          <span id="fleet-count-label" class="eyebrow text-white/45 shrink-0 hidden sm:inline tabular-nums">9 Flagships</span>
+          <div class="flex items-center gap-3 shrink-0">
+          <label for="wa-city-select" class="text-[10px] uppercase tracking-[0.14em] text-white/45 hidden md:inline">City:</label>
+          <select id="wa-city-select" class="bg-carbon border border-white/15 text-white text-[10.5px] uppercase tracking-[0.12em] px-2.5 min-h-[34px] outline-none focus:border-champagne">
+            <option value="Bengaluru">Bengaluru</option>
+          </select>
+          <span id="fleet-count-label" class="eyebrow text-white/45 hidden sm:inline tabular-nums">9 Flagships</span>
+        </div>
         </div>
 
         <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-7"></div>
@@ -604,8 +610,9 @@
       volkswagen: officialLogo('volkswagen', 'Volkswagen', 'h-7 sm:h-8', `<svg viewBox="0 0 40 40" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="17.5"/><path d="M10.5 10.5L18 25l2-4 2 4 7.5-14.5"/><path d="M7.5 16l10.5 16.5M32.5 16L22 32.5M15.5 7l4.5 9.5L24.5 7"/></svg>`),
       skoda: officialLogo('skoda', 'Škoda', 'h-6 sm:h-7', `<svg viewBox="0 0 110 28" class="h-5 sm:h-6 w-auto" fill="currentColor"><text x="0" y="21" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4.5">ŠKODA</text></svg>`),
       byd: `<svg viewBox="0 0 88 26" class="h-5 w-auto" fill="currentColor" aria-label="BYD"><path d="M2 3h16.5c4.2 0 7 2.2 7 5.5 0 2.1-1.2 3.7-3.1 4.4 2.4.7 3.9 2.4 3.9 4.9 0 3.5-2.9 5.7-7.4 5.7H2V3zm4.8 4v4.3h10.8c1.9 0 3.1-.8 3.1-2.2 0-1.3-1.2-2.1-3.1-2.1H6.8zm0 8.1v4.4h11.4c2.1 0 3.3-.8 3.3-2.2s-1.2-2.2-3.3-2.2H6.8zM39.5 15.8L29.2 3h6.1l6.6 8.5L48.5 3h6L44.3 15.8v7.7h-4.8v-7.7zM59.5 3h12.2c7.5 0 12.8 4.2 12.8 10.2S79.2 23.5 71.7 23.5H59.5V3zm4.8 4.1v12.3h7.2c4.9 0 8.2-2.5 8.2-6.1 0-3.7-3.3-6.2-8.2-6.2h-7.2z"/></svg>`,
-      mahindra: officialLogo('mahindra', 'Mahindra', 'h-5 sm:h-6', `<svg viewBox="0 0 56 32" class="h-5 sm:h-6 w-auto" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 25L18 7l10 11 10-11 12 18"/><path d="M18 17l10 9 10-9"/></svg>`),
-      kia: officialLogo('kia', 'Kia', 'h-4 sm:h-5', `<svg viewBox="0 0 78 26" class="h-4 sm:h-5 w-auto" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M8 21V5l14 14M28 5v16M40 21L54 5h6v16M16 13l12-8"/></svg>`),
+      // Drop your official Twin Peaks SVG from Mahindra press kit into ./assets/mahindra-twin-peaks.svg to replace CDN fallback
+      mahindra: officialLogo('mahindra', 'Mahindra', 'h-6 sm:h-7', `<span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-white">MAHINDRA</span>`),
+      kia: `<span class="inline-flex items-center"><img src="https://cdn.simpleicons.org/kia/FFFFFF" alt="Kia" class="h-7 sm:h-8 w-auto min-w-[78px] sm:min-w-[90px] object-contain opacity-95" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/KIA_logo3.svg/800px-KIA_logo3.svg.png';this.classList.add('brightness-0','invert');" /></span>`,
       mg: officialLogo('mg', 'MG Motor', 'h-7 sm:h-8', `<svg viewBox="0 0 40 40" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,3 27,3 37,13 37,27 27,37 13,37 3,27 3,13"/><text x="20" y="25" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="14">MG</text></svg>`),
       jeep: officialLogo('jeep', 'Jeep', 'h-5 sm:h-6', `<svg viewBox="0 0 86 28" class="h-5 sm:h-6 w-auto" fill="currentColor"><text x="0" y="22" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="1.2">Jeep</text></svg>`),
       renault: officialLogo('renault', 'Renault', 'h-7 sm:h-8', `<svg viewBox="0 0 36 44" class="h-7 sm:h-8 w-auto" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><polygon points="18,3 33,22 18,41 3,22"/><polygon points="18,10 27,22 18,34 9,22"/></svg>`),
@@ -626,7 +633,7 @@
 
     const VEHICLES = [
       {
-        id: 'vw-tayron', brand: 'volkswagen', brandName: 'Volkswagen', name: 'Tayron R-Line', body: 'SUV', powertrain: '2.0L TSI AWD', priceEx: 47.74, priceOnRoad: 59.91, verified: true, img: IMG_TAYRON, url: 'https://ppsmotors.in/', tag: '7-Seat German Flagship',
+        id: 'vw-tayron', brand: 'volkswagen', brandName: 'Volkswagen', name: 'Tayron R-Line', body: 'SUV', powertrain: '2.0L TSI AWD', priceBaseEx: 41.99, priceEx: 47.74, priceOnRoad: 59.91, verified: true, img: IMG_TAYRON, url: 'https://ppsmotors.in/', tag: '7-Seat German Flagship',
         highlight: '201 bhp / 320 Nm 2.0L TSI EVO, 7-speed DSG 4MOTION, 0–100 km/h in 7.3s, 15" display & 9 airbags.',
         specs: ['201 bhp / 320 Nm', '7-Speed DSG AWD', '0–100 in 7.3s', '1,984 cc Turbo Petrol', '9 Airbags', 'AR Head-Up Display'],
         variants: [
@@ -703,14 +710,14 @@
     ];
 
     const HERO_SLIDES = [
-      { brandId: 'volkswagen', eyebrow: 'Volkswagen · Bestseller: Virtus', title: 'Tayron R-Line.', subtitle: 'Commanding German 7-seat presence with 2.0L TSI EVO 4MOTION.', img: IMG_TAYRON, stat: '₹41.99 – 47.74 L ex-showroom' },
-      { brandId: 'skoda', eyebrow: 'Škoda · Bestseller: Kylaq & Kushaq', title: 'Kodiaq.', subtitle: 'European precision, nine airbags, and effortless touring comfort.', img: IMG_KODIAQ, stat: '₹36.99 L ex-showroom' },
-      { brandId: 'byd', eyebrow: 'BYD · Bestseller: Atto 3', title: 'Sealion 7.', subtitle: 'Dual-motor all-wheel-drive electric performance with 530 hp.', img: IMG_SEALION, stat: 'Up to ₹55.90 L ex-showroom' },
+      { brandId: 'volkswagen', eyebrow: 'Volkswagen · Bestseller: Virtus', title: 'Tayron R-Line.', subtitle: 'Commanding German 7-seat presence with 2.0L TSI EVO 4MOTION.', img: IMG_TAYRON, stat: 'From ₹41.99 L base ex-showroom' },
+      { brandId: 'skoda', eyebrow: 'Škoda · Bestseller: Kylaq & Kushaq', title: 'Kodiaq.', subtitle: 'European precision, nine airbags, and effortless touring comfort.', img: IMG_KODIAQ, stat: 'From ₹36.99 L base ex-showroom' },
+      { brandId: 'byd', eyebrow: 'BYD · Bestseller: Atto 3', title: 'Sealion 7.', subtitle: 'Dual-motor all-wheel-drive electric performance with 530 hp.', img: IMG_SEALION, stat: 'From ₹55.90 L ex-showroom*' },
       { brandId: 'mahindra', eyebrow: 'Mahindra · Bestseller: Scorpio-N', title: 'XUV700.', subtitle: 'Long-haul Indian flagship engineering with ADAS intelligence.', img: IMG_XUV700, stat: 'PPS Mahindra Indiranagar & Pune' },
-      { brandId: 'kia', eyebrow: 'Kia · Bestseller: Sonet & Seltos', title: 'Carnival.', subtitle: 'Limousine Plus executive travel on a 3,090 mm wheelbase.', img: IMG_CARNIVAL, stat: '₹59.65 L ex-showroom' },
-      { brandId: 'mg', eyebrow: 'MG Motor · Bestseller: Windsor EV', title: 'Gloster.', subtitle: 'Full-size flagship utility backed by PPS MG care.', img: IMG_GLOSTER, stat: '₹38.33 L last recorded' },
+      { brandId: 'kia', eyebrow: 'Kia · Bestseller: Sonet & Seltos', title: 'Carnival.', subtitle: 'Limousine Plus executive travel on a 3,090 mm wheelbase.', img: IMG_CARNIVAL, stat: 'From ₹59.65 L base ex-showroom' },
+      { brandId: 'mg', eyebrow: 'MG Motor · Bestseller: Windsor EV', title: 'Gloster.', subtitle: 'Full-size flagship utility backed by PPS MG care.', img: IMG_GLOSTER, stat: 'From ₹38.33 L last recorded ex-showroom' },
       { brandId: 'jeep', eyebrow: 'Jeep · Bestseller: Meridian & Compass', title: 'Grand Cherokee.', subtitle: 'Trail-rated American luxury flagship at PPS Jeep Bengaluru.', img: IMG_CHEROKEE, stat: 'HSR Layout Showroom' },
-      { brandId: 'renault', eyebrow: 'Renault · Bestseller: Triber & Kiger', title: 'Duster.', subtitle: 'The iconic adventure nameplate returns in bold new form.', img: IMG_DUSTER, stat: '₹12.35 L starting' },
+      { brandId: 'renault', eyebrow: 'Renault · Bestseller: Triber & Kiger', title: 'Duster.', subtitle: 'The iconic adventure nameplate returns in bold new form.', img: IMG_DUSTER, stat: 'From ₹12.35 L base ex-showroom' },
       { brandId: 'tata', eyebrow: 'Tata Motors · Bestseller: Nexon & Punch', title: 'Safari.', subtitle: 'Three-row flagship safety architecture for Indian highways.', img: IMG_SAFARI, stat: 'PPS Tata Motors' },
     ];
 
@@ -749,6 +756,7 @@
       showroomCity: 'all',
       showroomBrand: 'all',
       showroomQuery: '',
+      whatsappCity: 'Bengaluru',
     };
 
     let heroTimer = null;
@@ -756,6 +764,23 @@
 
     function formatINR(num) { return '₹' + Math.round(num).toLocaleString('en-IN'); }
     function formatLakh(val) { return '₹' + Number(val).toFixed(2) + ' L'; }
+
+    function getShowroomForBrandCity(brandName, preferredCity) {
+      const target = brandName.toLowerCase();
+      const cityMatch = SHOWROOMS.find(s => s.brand.toLowerCase() === target && s.city.toLowerCase() === preferredCity.toLowerCase());
+      if (cityMatch) return { showroom: cityMatch, exactCity: true };
+      const anyMatch = SHOWROOMS.find(s => s.brand.toLowerCase() === target);
+      if (anyMatch) return { showroom: anyMatch, exactCity: false };
+      const blrCentral = SHOWROOMS.find(s => s.city === 'Bengaluru') || SHOWROOMS[0];
+      return { showroom: blrCentral, exactCity: false };
+    }
+
+    function buildWhatsAppUrl(phone, text) {
+      const digits = String(phone).replace(/[^0-9]/g, '');
+      const waNum = digits.length === 10 ? '91' + digits : digits;
+      return `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
+    }
+
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -943,12 +968,15 @@
 
       grid.innerHTML = list.map(v => {
         const isCompared = state.compareIds.includes(v.id);
+        const sr = getShowroomForBrandCity(v.brandName, state.whatsappCity);
+        const waMsg = `Hi PPS ${v.brandName} (${sr.showroom.city}) team, I'm interested in the ${v.name}. Please share current pricing and availability.`;
+        const waUrl = buildWhatsAppUrl(sr.showroom.phone, waMsg);
         return `
           <article class="fleet-card bg-carbon border border-white/10 hover:border-white/25 transition-colors flex flex-col">
             <div class="relative aspect-[4/3] overflow-hidden bg-obsidian cursor-pointer" data-detail="${v.id}">
               <img src="${v.img}" alt="${v.brandName} ${v.name}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
-              <div class="absolute top-3.5 left-3.5 bg-obsidian/75 backdrop-blur-md border border-white/15 px-2.5 py-1.5 text-white flex items-center scale-[0.82] origin-top-left">${BRAND_LOGOS[v.brand]}</div>
+              <div class="absolute top-3.5 left-3.5 bg-obsidian/75 backdrop-blur-md border border-white/15 px-3 py-1.5 text-white flex items-center scale-[0.9] origin-top-left">${BRAND_LOGOS[v.brand]}</div>
               <button data-compare-toggle="${v.id}" type="button"
                 class="absolute top-3.5 right-3.5 px-3 min-h-[34px] text-[10px] uppercase tracking-[0.14em] border backdrop-blur-md transition-colors flex items-center gap-1.5 ${isCompared ? 'bg-champagne border-champagne text-obsidian font-semibold' : 'bg-obsidian/75 border-white/20 text-white/85 hover:border-white'}">
                 <i data-lucide="${isCompared ? 'check' : 'plus'}" class="w-3 h-3"></i>
@@ -960,22 +988,33 @@
             <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
               <div>
                 <p class="eyebrow text-champagne mb-1.5 text-[10px]">${v.brandName} Flagship · ${v.body}</p>
-                <div class="flex items-baseline justify-between gap-3 mb-1.5">
+                <div class="flex items-baseline justify-between gap-3 mb-1">
                   <h3 class="text-xl sm:text-2xl font-light text-white tracking-tight">${v.name}</h3>
-                  <span class="text-sm font-medium text-white tabular-nums whitespace-nowrap">${formatLakh(v.priceEx)}${v.verified ? '' : '*'}</span>
+                  <div class="text-right shrink-0">
+                    <span class="block text-[9px] uppercase tracking-[0.14em] text-white/40 leading-none mb-1">Base ex-showroom</span>
+                    <span class="text-sm font-medium text-white tabular-nums whitespace-nowrap">From ${formatLakh(v.priceBaseEx || v.priceEx)}${v.verified ? '' : '*'}</span>
+                  </div>
                 </div>
-                <p class="text-xs text-white/50 mb-5">${v.tag} · ${v.variants.length} variant${v.variants.length > 1 ? 's' : ''} listed</p>
+                <p class="text-xs text-white/50 mb-5">${v.tag}</p>
               </div>
 
-              <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/10">
-                <button data-detail="${v.id}" type="button" class="border border-white/20 hover:border-white text-white min-h-[42px] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] transition-colors">
-                  Variants &amp; Specs
-                </button>
+              <div class="flex flex-col gap-2 pt-4 border-t border-white/10">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button data-detail="${v.id}" type="button" class="border border-white/20 hover:border-white text-white min-h-[42px] text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] transition-colors">
+                    Specs &amp; Pricing
+                  </button>
+                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                    onclick="trackEvent('whatsapp_sales_click', { model: '${v.name}', brand: '${v.brandName}', city: '${sr.showroom.city}' })"
+                    class="bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-obsidian border border-[#25D366]/40 min-h-[42px] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
                 <a href="${withUTM(v.url, 'flagship_card', v.id)}" target="_blank" rel="noopener noreferrer"
                   onclick="trackEvent('flagship_portal_click', { model: '${v.name}', brand: '${v.brandName}' })"
-                  class="bg-white text-obsidian hover:bg-champagne min-h-[42px] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-1.5">
-                  <span>Visit Site</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  class="text-[10px] uppercase tracking-[0.14em] text-white/45 hover:text-champagne inline-flex items-center justify-between pt-1 transition-colors">
+                  <span>${sr.exactCity ? `Sales desk: ${sr.showroom.city}` : `Nearest desk: ${sr.showroom.city}`}</span>
+                  <span class="inline-flex items-center gap-1">Official Site <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
                 </a>
               </div>
             </div>
@@ -1200,6 +1239,15 @@
       const cSel = document.getElementById('showroom-city-filter');
       const bSel = document.getElementById('showroom-brand-filter');
       cities.forEach(c => cSel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+      const waSel = document.getElementById('wa-city-select');
+      if (waSel) {
+        waSel.innerHTML = cities.map(c => `<option value="${c}" ${c === state.whatsappCity ? 'selected' : ''}>${c}</option>`).join('');
+        waSel.addEventListener('change', () => {
+          state.whatsappCity = waSel.value;
+          renderFleet();
+          showToast(`WhatsApp links switched to ${waSel.value} desks`);
+        });
+      }
       brands.forEach(b => bSel.insertAdjacentHTML('beforeend', `<option value="${b}">${b}</option>`));
 
       cSel.addEventListener('change', () => { state.showroomCity = cSel.value; renderShowrooms(); });
@@ -1236,7 +1284,12 @@
             </div>
             <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
               <a href="tel:${s.phone.replace(/\s+/g, '')}" class="text-xs font-medium text-white/85 hover:text-white tabular-nums py-1">${s.phone}</a>
-              <div class="flex items-center gap-4">
+              <div class="flex items-center gap-3.5">
+                <a href="${buildWhatsAppUrl(s.phone, `Hi ${s.name} team, I'd like to chat with a sales advisor regarding ${s.brand} models.`)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('showroom_whatsapp', { showroom: '${s.name}', city: '${s.city}' })"
+                  class="text-[10.5px] uppercase tracking-[0.14em] text-[#25D366] hover:text-white inline-flex items-center gap-1 py-1">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>WhatsApp</span>
+                </a>
                 <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('showroom_directions', { showroom: '${s.name}' })"
                   class="text-[10.5px] uppercase tracking-[0.14em] text-white/65 hover:text-white inline-flex items-center gap-1 py-1">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5 text-champagne"></i>
